@@ -19,3 +19,7 @@ def test_metrics(client):
 
 def test_mark_done_missing(client):
     assert client.put('/tasks/999/done').status_code == 404
+
+
+def test_about(client):
+    assert client.get('/about').status_code == 200
