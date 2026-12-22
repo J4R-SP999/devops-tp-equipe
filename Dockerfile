@@ -6,6 +6,11 @@ RUN pip install --no-cache-dir --prefix=/install -r requirements.txt
 FROM python:3.11-slim
 WORKDIR /app
 RUN apt-get update && apt-get upgrade -y && rm -rf /var/lib/apt/lists/* \
+    && pip install --no-cache-dir --upgrade "pip>=25.0" "setuptools>=78.1.1" "wheel>=0.46.2" "jaraco.context>=6.1.0" \
+    && rm -rf /usr/local/lib/python3.11/site-packages/setuptools/_vendor/wheel-0.45.* \
+              /usr/local/lib/python3.11/site-packages/setuptools/_vendor/jaraco.context-5.* \
+              /usr/local/lib/python3.11/site-packages/wheel-0.45.* \
+              /usr/local/lib/python3.11/site-packages/jaraco.context-5.* \
     && useradd --create-home --shell /usr/sbin/nologin appuser
 COPY --from=builder /install /usr/local
 COPY app.py .
