@@ -4,7 +4,7 @@ from flask import Flask, jsonify, request
 from prometheus_client import CONTENT_TYPE_LATEST, generate_latest
 
 app = Flask(__name__)
-SECRET_KEY = 'changeme-super-secret-key-2024'
+SECRET_KEY = os.environ.get('SECRET_KEY', '')
 tasks = []
 
 
@@ -41,4 +41,4 @@ def metrics():
 
 
 if __name__ == '__main__':
-    app.run(host='0.0.0.0', port=5000, debug=True)
+    app.run(host='0.0.0.0', port=5000)  # nosec B104  # écoute nécessaire dans le conteneur
