@@ -1,0 +1,7 @@
+# .github/CODEOWNERS (mode solo : tous les rôles A, B, C, D assurés par J4R-SP999)
+/app.py               @J4R-SP999  # Rôle B (relit A)
+/tests/               @J4R-SP999  # Rôle B (relit A)
+/Dockerfile           @J4R-SP999  # Rôle C (relit B)
+/docker-compose.yml   @J4R-SP999  # Rôle C (relit B)
+/.github/workflows/   @J4R-SP999  # Rôle D (relit C)
+/infra/               @J4R-SP999  # Rôle A (relit D)
