@@ -8,6 +8,13 @@ WORKDIR /app
 RUN apt-get update && apt-get upgrade -y && rm -rf /var/lib/apt/lists/* \
     && useradd --create-home --shell /usr/sbin/nologin appuser
 COPY --from=builder /install /usr/local
+RUN rm -rf /usr/local/lib/python3.11/site-packages/pip* \
+           /usr/local/lib/python3.11/site-packages/setuptools* \
+           /usr/local/lib/python3.11/site-packages/wheel* \
+           /usr/local/lib/python3.11/site-packages/jaraco* \
+           /usr/local/lib/python3.11/ensurepip \
+           /usr/local/bin/pip* \
+           /usr/local/bin/wheel
 COPY app.py .
 USER appuser
 EXPOSE 5000
